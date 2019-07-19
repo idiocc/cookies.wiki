@@ -1,5 +1,3 @@
-# Interface Cookies
-
 The default export of the package, _Cookies_ implements the constructor and the methods to get and set cookies.
 
 `import('http').IncomingMessage` __<a name="type-httpincomingmessage">`http.IncomingMessage`</a>__: The client request.
