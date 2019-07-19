@@ -1,0 +1,6 @@
+{
+  "name": "idio.wiki",
+  "scripts": {
+    "cookies": "doc-dev .Cookies.md -o Cookies.md -n _goa"
+  }
+}
