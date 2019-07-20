@@ -1,4 +1,4 @@
-<img src="/wiki/cookies-attributes.jpeg">
+<img src="../blob/master/wiki/cookies-attributes.jpeg">
 
 When using the `set` method, the following attributes can be passed to be added to the cookie:
 
