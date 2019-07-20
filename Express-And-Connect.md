@@ -68,5 +68,3 @@ Nothing much changed since your last visit at 2019-07-20T01:40:35.845Z.
 ```
 </td></tr>
 </table>
-
-<p align="center"><a href="#table-of-contents"><img src="/.documentary/section-breaks/0.svg?sanitize=true"></a></p>
