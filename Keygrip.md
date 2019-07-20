@@ -4,10 +4,10 @@ Keygrip is a tool to encrypt sessions using a set of keys. This module already c
 
 
 
-The API is exposed so that custom validation algorithms can be implemented by extending the _Keygrip_ class.
+The API is exposed so that custom signing and validation algorithms can be implemented by extending the _Keygrip_ class.
 
 <table>
-<tr><th><a href="src/Keygrip.js">Keygrip Class</a></th></tr>
+<tr><th><a href="../blob/master/src/Keygrip.js">Keygrip Class</a></th></tr>
 <tr><td>
 
 ```js

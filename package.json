@@ -2,7 +2,7 @@
   "name": "idio.wiki",
   "scripts": {
     "cookies": "doc-dev .Cookies.md -o Cookies.md -n _goa",
-    "w": "yarn-s w1 w2 w3 w4 w5 w6 wf wi",
+    "w": "yarn-s w1 w2 w3 w4 w5 wf wi",
     "wi": "doc ../cookies/wiki/Home.md -o Home.md -n _goa",
     "w1": "doc ../cookies/wiki/Cookies.md -o Cookies-Class.md -n _goa",
     "w2": "doc ../cookies/wiki/Attributes.md -o Cookie-Attributes.md",
