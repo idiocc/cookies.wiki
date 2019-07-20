@@ -1,7 +1,7 @@
 The externs are provided via the `types/externs` directory.
 
 <table>
-<tr><th><a href="https://compiler.page">Compiler</a> <a href="types/externs.js">Externs</a></th></tr>
+<tr><th><a href="https://compiler.page">Compiler</a> <a href="../../blob/master/types/externs.js">Externs</a></th></tr>
 <tr><td>
 
 ```js
@@ -175,4 +175,3 @@ _goa.Keygrip.prototype.verify
 
 </table>
 
-<p align="center"><a href="#table-of-contents"><img src="/.documentary/section-breaks/0.svg?sanitize=true"></a></p>
