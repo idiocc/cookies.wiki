@@ -1,7 +1,7 @@
 The externs are provided via the `types/externs` directory.
 
 <table>
-<tr><th><a href="https://compiler.page">Compiler</a> <a href="../blob/master/types/externs.js">Externs</a></th></tr>
+<tr><th><a href="https://compiler.page">Compiler</a> <a href="../blob/master/types/externs">Externs</a></th></tr>
 <tr><td>
 
 ```js
