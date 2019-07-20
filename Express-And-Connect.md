@@ -1,4 +1,4 @@
-The middleware constructors are available for the express and connect frameworks.
+The middleware constructors are available for the web frameworks.
 
 ```js
 import { express, connect } from '@goa/cookies'
@@ -20,27 +20,33 @@ const app = connect()
 app.use(cookies(['keyboard cat']))
 app.use('/', (req, res) => {
   // Get a cookie
-  const lastVisit = req.cookies.get('LastVisit', { signed: true })
+  const lastVisit = req.cookies.get('LastVisit', {
+    signed: true })
 
   // Set the cookie to a value
-  res.cookies.set('LastVisit', new Date().toISOString(), { signed: true })
+  res.cookies.set('LastVisit', new Date().toISOString(), {
+    signed: true })
 
   if (!lastVisit) {
     res.setHeader('Content-Type', 'text/plain')
-    res.end('Welcome, first time visitor!')
+    res.end('Hi, first time visitor!')
   } else {
     res.setHeader('Content-Type', 'text/plain')
-    res.end('Welcome back! Nothing much changed since your last visit at ' + lastVisit + '.')
+    res.write('Welcome back!\n')
+    res.end('Nothing much changed since your last visit at '
+      + lastVisit + '.')
   }
 })
 
 const server = app.listen(0, async () => {
   const url = `http://localhost:${server.address().port}`
   console.log(url)
-  let { body, headers } = await aqt(url)
-  console.log(body, headers['set-cookie'].join('\n'))
+  let { body, headers: {
+    'set-cookie': setCookie = [] } } = await aqt(url)
+  console.log('Body: "%s", Cookies:\n%s',
+    body, setCookie.join('\n'))
   ;({ body } = await aqt(url, {
-    headers: { Cookie: headers['set-cookie'] },
+    headers: { Cookie: setCookie },
   }))
   console.log(body)
   server.close()
@@ -53,10 +59,12 @@ const server = app.listen(0, async () => {
 <tr><td>
 
 ```
-http://localhost:52303
-Welcome, first time visitor! LastVisit=2019-07-19T23:33:17.021Z; path=/; httponly
-LastVisit.sig=7ivYqjdJp5w9as0NmFKZZ8DCZ6c; path=/; httponly
-Welcome back! Nothing much changed since your last visit at 2019-07-19T23:33:17.021Z.
+http://localhost:56857
+Body: "Hi, first time visitor!", Cookies:
+LastVisit=2019-07-20T01:40:35.845Z; path=/; httponly
+LastVisit.sig=F3fgChLZA32xT93PrG8sf4zjWwE; path=/; httponly
+Welcome back!
+Nothing much changed since your last visit at 2019-07-20T01:40:35.845Z.
 ```
 </td></tr>
 </table>
