@@ -1,3 +1,5 @@
+<img src="../blob/master/wiki/cookies-attributes.jpeg">
+
 When using the `set` method, the following attributes can be passed to be added to the cookie:
 
 __<a name="type-_goacookieattributes">`_goa.CookieAttributes`</a>__: Used to generate the outbound cookie header.
@@ -12,3 +14,5 @@ __<a name="type-_goacookieattributes">`_goa.CookieAttributes`</a>__: Used to gen
 | httpOnly  | <em>boolean</em>             | Indicates whether the cookie is only to be sent over HTTP(S), and not made available to client JavaScript.                                                                                                                                             | `true`  |
 | sameSite  | <em>(boolean \| string)</em> | Indicates whether the cookie is a "same site" cookie. This can be set to `'strict'`, `'lax'`, or `true` (which maps to `'strict'`).                                                                                                                    | `false` |
 | overwrite | <em>boolean</em>             | Indicates whether to overwrite previously set cookies of the same name. If this is true, all cookies set during the same request with the same name (regardless of path or domain) are filtered out of the Set-Cookie header when setting this cookie. | `false` |
+
+The `set` method additionally allows to pass the `secure` attribute to indicate that the cookie should be signed, but it is not part part of the attributes.
