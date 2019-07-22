@@ -2,7 +2,7 @@
 
 When using the `set` method, the following attributes can be passed to be added to the cookie:
 
-__<a name="type-_goacookieattributes">`_goa.CookieAttributes`</a>__: Used to generate the outbound cookie header.
+<strong><a name="type-_goacookieattributes">`_goa.CookieAttributes`</a></strong>: Used to generate the outbound cookie header.
 
 |   Name    |             Type             |                                                                                                                      Description                                                                                                                       | Default |
 | --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
