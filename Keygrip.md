@@ -47,5 +47,49 @@ export default class Keygrip {
 ```
 </td></tr>
 <tr><td>The implementation provides the <em>sign</em>, <em>verify</em> and <em>index</em> methods. The <em>Keygrip</em> instances provide mechanisms to rotate credentials by modifying the <strong>keys</strong> array. Since cookies' encoding and decoding will be based on the keys, it's important to maintain them across server restarts, however when required, their rotation can be performed with <code>keylist.unshift("SEKRIT4"); keylist.pop()</code> without having to restart the server.</td></tr>
+<tr><td>
+
+```js
+import { createHmac } from 'crypto'
+
+export function sign(data, algorithm, key, encoding) {
+  return createHmac(algorithm, key)
+    .update(data).digest(encoding)
+    .replace(/\/|\+|=/g, (x) => {
+      return ({ '/': '_', '+': '-', '=': '' })[x]
+    })
+}
+```
+</td></tr>
+<tr><td>The signing consists of generating a hash for the given object with an algorithm (default is <code>sha1</code>.)</td></tr>
+
+<tr><td>
+
+```js
+// http://codahale.com/a-lesson-in-timing-attacks/
+export const constantTimeCompare = function(val1, val2){
+  if (val1 == null && val2 != null){
+    return false
+  } else if (val2 == null && val1 != null){
+    return false
+  } else if (val1 == null && val2 == null){
+    return true
+  }
+
+  if (val1.length != val2.length){
+    return false
+  }
+
+  var result = 0
+
+  for (var i = 0; i < val1.length; i++) {
+    result |= val1.charCodeAt(i) ^ val2.charCodeAt(i) //Don't short circuit
+  }
+
+  return result === 0
+}
+```
+</td></tr>
+<tr><td>The verification is performed by finding a key for which the given digest (hash) of data exists. The comparison is done in constant time to prevent attacks.</td></tr>
 
 </table>
