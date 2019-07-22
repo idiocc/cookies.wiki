@@ -93,3 +93,5 @@ export const constantTimeCompare = function(val1, val2){
 <tr><td>The verification is performed by finding a key for which the given digest (hash) of data exists. The comparison is done in constant time to prevent attacks.</td></tr>
 
 </table>
+
+Original package: %NPM: keygrip%
