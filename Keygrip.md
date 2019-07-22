@@ -94,4 +94,5 @@ export const constantTimeCompare = function(val1, val2){
 
 </table>
 
-Original package: %NPM: keygrip%
+Original package:
+[![npm version](https://badge.fury.io/js/keygrip.svg)](https://npmjs.org/package/keygrip)
