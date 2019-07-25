@@ -2,13 +2,37 @@ Keygrip is a tool to encrypt sessions using a set of keys. This module already c
 
 > _In cookies, there is no need to use instantiate Keygrip manually, when the keys can just be passed, i.e., if the keys are array, the `new Keygrip(array)` will be called by the constructor._
 
-<strong><a name="type-_goakeygrip">`_goa.Keygrip`</a></strong>: Signing and verifying data (such as cookies or URLs) through a rotating credential system.
-
-|    Name     |                 Type                  |                                                                                                                                                                                                  Description                                                                                                                                                                                                  |
-| ----------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| __sign*__   | <em>function(?): string</em>          | This creates a SHA1 HMAC based on the _first_ key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing `+` with `-` and `/` with `_`).                                                                                                                                                                                                                       |
-| __index*__  | <em>function(?, string): number</em>  | This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than `0`, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges. |
-| __verify*__ | <em>function(?, string): boolean</em> | This uses `index` to return true if the digest matches any existing keys, and false otherwise.                                                                                                                                                                                                                                                                                                                |
+__<a name="type-keygrip">`Keygrip`</a>__: Signing and verifying data (such as cookies or URLs) through a rotating credential system.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>sign*</strong></td>
+  <td><em>function(?): string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>This creates a SHA1 HMAC based on the <em>first</em> key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing <code>+</code> with <code>-</code> and <code>/</code> with <code>_</code>).</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>index*</strong></td>
+  <td><em>function(?, string): number</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than <code>0</code>, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>verify*</strong></td>
+  <td><em>function(?, string): boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>This uses <code>index</code> to return true if the digest matches any existing keys, and false otherwise.</td>
+ </tr>
+</table>
 
 The API is exposed so that custom signing and validation algorithms can be implemented by extending the _Keygrip_ class.
 

@@ -1,17 +1,10 @@
 {
   "name": "idio.wiki",
   "scripts": {
-    "cookies": "doc-dev .Cookies.md -o Cookies.md -n _goa",
-    "w": "yarn-s w1 w2 w3 w4 w5 wf wi",
-    "wi": "doc ../cookies/wiki/Home.md -o Home.md -n _goa",
-    "w1": "doc ../cookies/wiki/Cookies.md -o Cookies-Class.md -n _goa",
-    "w2": "doc ../cookies/wiki/Attributes.md -o Cookie-Attributes.md",
-    "w3": "doc ../cookies/wiki/Express-And-Connect.md -o Express-And-Connect.md",
-    "w4": "doc ../cookies/wiki/3-externs.md -o Compiler-Externs.md",
-    "w5": "doc ../cookies/wiki/Keygrip.md -o Keygrip.md",
-    "wf": "doc ../cookies/wiki/_Footer.md -o _Footer.md"
+    "wiki": "doc ../cookies/wiki -W -n _goa"
   },
   "dependencies": {
+    "documentary": "^1.27.7",
     "yarn-s": "^1.1.0"
   }
 }
