@@ -1,7 +1,7 @@
 The externs are provided via the `types/externs` directory.
 
 <table>
-<tr><th><a href="https://compiler.page">Compiler</a> <a href="../blob/master/types/externs">Externs</a></th></tr>
+<tr><th><a href="https://www.compiler.page">Compiler</a> <a href="../blob/master/types/externs">Externs</a></th></tr>
 <tr><td>
 
 ```js
@@ -16,7 +16,7 @@ var _goa = {}
  * The interface for Cookies: signed and unsigned cookies based on Keygrip.
  * @interface
  */
-_goa.Cookies
+_goa.Cookies = function() {}
 /**
  * The keys object constructed from passed keys (private, will be installed from options).
  * @type {(!_goa.Keygrip)|undefined}
@@ -29,17 +29,21 @@ _goa.Cookies.prototype.keys
 _goa.Cookies.prototype.secure
 /**
  * This extracts the cookie with the given name from the Cookie header in the request. If such a cookie exists, its value is returned. Otherwise, nothing is returned. `{ signed: true }` can optionally be passed as the second parameter options. In this case, a signature cookie (a cookie of same name ending with the .sig suffix appended) is fetched. If no such cookie exists, nothing is returned. If the signature cookie does exist, the provided Keygrip object is used to check whether the hash of cookie-name=cookie-value matches that of any registered key:
-      - If the signature cookie hash matches the first key, the original cookie value is returned.
-      - If the signature cookie hash matches any other key, the original cookie value is returned AND an outbound header is set to update the signature cookie's value to the hash of the first key. This enables automatic freshening of signature cookies that have become stale due to key rotation.
-      - If the signature cookie hash does not match any key, nothing is returned, and an outbound header with an expired date is used to delete the cookie.
- * @type {function(string, { signed: boolean }): (string|undefined)}
+ * - If the signature cookie hash matches the first key, the original cookie value is returned.
+ * - If the signature cookie hash matches any other key, the original cookie value is returned AND an outbound header is set to update the signature cookie's value to the hash of the first key. This enables automatic freshening of signature cookies that have become stale due to key rotation.
+ * - If the signature cookie hash does not match any key, nothing is returned, and an outbound header with an expired date is used to delete the cookie.
+ * @param {string} name The name of the cookie to get.
+ * @param {{ signed: boolean }} opts The options.
+ * @return {(string|undefined)}
  */
-_goa.Cookies.prototype.get
+_goa.Cookies.prototype.get = function(name, opts) {}
 /**
  * This sets the given cookie in the response and returns the current context to allow chaining. If the value is omitted, an outbound header with an expired date is used to delete the cookie.
- * @type {function(string, ?string=, !_goa.CookieAttributes=)}
+ * @param {string} name The name of the cookie to set.
+ * @param {?string=} [value] The value to set.
+ * @param {!_goa.CookieAttributes=} [attributes] The attributes.
  */
-_goa.Cookies.prototype.set
+_goa.Cookies.prototype.set = function(name, value, attributes) {}
 ```
 </td></tr>
 <tr><td>The externs provide the Cookies interface with the get and set methods.</td></tr>
@@ -125,12 +129,12 @@ _goa.CookieAttributes.prototype.secure
  */
 _goa.CookieAttributes.prototype.httpOnly
 /**
- * Indicates whether the cookie is a "same site" cookie. This can be set to `'strict'`, `'lax'`, or `true` (which maps to `'strict'`).
+ * Indicates whether the cookie is a "same site" cookie. This can be set to `'strict'`, `'lax'`, or `true` (which maps to `'strict'`). Default `false`.
  * @type {(boolean|string)|undefined}
  */
 _goa.CookieAttributes.prototype.sameSite
 /**
- * Indicates whether to overwrite previously set cookies of the same name. If this is true, all cookies set during the same request with the same name (regardless of path or domain) are filtered out of the Set-Cookie header when setting this cookie.
+ * Indicates whether to overwrite previously set cookies of the same name. If this is true, all cookies set during the same request with the same name (regardless of path or domain) are filtered out of the Set-Cookie header when setting this cookie. Default `false`.
  * @type {boolean|undefined}
  */
 _goa.CookieAttributes.prototype.overwrite
@@ -157,17 +161,17 @@ _goa.Keygrip
  * This creates a SHA1 HMAC based on the _first_ key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing `+` with `-` and `/` with `_`).
  * @type {function(?): string}
  */
-_goa.Keygrip.prototype.sign
+_goa.Keygrip.prototype.sign = function() {}
 /**
  * This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than `0`, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges.
  * @type {function(?, string): number}
  */
-_goa.Keygrip.prototype.index
+_goa.Keygrip.prototype.index = function() {}
 /**
  * This uses `index` to return true if the digest matches any existing keys, and false otherwise.
  * @type {function(?, string): boolean}
  */
-_goa.Keygrip.prototype.verify
+_goa.Keygrip.prototype.verify = function() {}
 ```
 </td></tr>
 <tr><td><em>Keygrip</em> is the class that implements _goa.Keygrip interface with the 3 methods declared in the API. It is then called by the

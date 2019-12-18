@@ -9,28 +9,44 @@ __<a name="type-keygrip">`Keygrip`</a>__: Signing and verifying data (such as co
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>sign*</strong></td>
-  <td><em>function(?): string</em></td>
+  <td rowSpan="3" align="center"><ins>constructor</ins></td>
+  <td><em>new (keys: !Array&lt;string&gt;, algorithm?: string, encoding?: string) => <a href="#type-keygrip" title="Signing and verifying data (such as cookies or URLs) through a rotating credential system.">Keygrip</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>This creates a SHA1 HMAC based on the <em>first</em> key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing <code>+</code> with <code>-</code> and <code>/</code> with <code>_</code>).</td>
+  <td>
+   Creates a new Keygrip instance. Default algorithm is <code>sha1</code> and default encoding is <code>base64</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>index*</strong></td>
-  <td><em>function(?, string): number</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than <code>0</code>, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>verify*</strong></td>
-  <td><em>function(?, string): boolean</em></td>
+  <td rowSpan="3" align="center"><ins>sign</ins></td>
+  <td><em>(data: *) => string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>This uses <code>index</code> to return true if the digest matches any existing keys, and false otherwise.</td>
+  <td>
+   This creates a SHA1 HMAC based on the <em>first</em> key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing <code>+</code> with <code>-</code> and <code>/</code> with <code>_</code>).
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>index</ins></td>
+  <td><em>(data: *, digest: string) => number</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than <code>0</code>, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>verify</ins></td>
+  <td><em>(data: *, digest: string) => boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   This uses <code>index</code> to return true if the digest matches any existing keys, and false otherwise.
+  </td>
  </tr>
 </table>
 
@@ -119,4 +135,4 @@ export const constantTimeCompare = function(val1, val2){
 </table>
 
 Original package:
-[![npm version](https://badge.fury.io/js/keygrip.svg)](https://npmjs.org/package/keygrip)
+[![npm version](https://badge.fury.io/js/keygrip.svg)](https://www.npmjs.com/package/keygrip)
