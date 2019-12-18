@@ -7,6 +7,16 @@ __<a name="type-cookies">`Cookies`</a>__: The interface for Cookies: signed and 
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
+  <td rowSpan="3" align="center"><ins>constructor</ins></td>
+  <td><em>new (request: <a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, response: <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>, options?: !CookiesOptions) => <a href="#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">Cookies</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Creates a new cookies object to handle cookies.
+  </td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><ins>keys</ins></td>
   <td><em><a href="Keygrip#type-keygrip" title="Signing and verifying data (such as cookies or URLs) through a rotating credential system.">!Keygrip</a></em></td>
  </tr>
@@ -41,7 +51,7 @@ __<a name="type-cookies">`Cookies`</a>__: The interface for Cookies: signed and 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>set</ins></td>
-  <td><em>(name: string, value?: ?string, attributes?: <a href="Attributes#type-cookieattributes" title="Used to generate the outbound cookie header.">!CookieAttributes</a>) => void</em></td>
+  <td><em>(name: string, value?: ?string, attributes?: <a href="#type-cookiesetoptions" title="How the cookie will be set.">!CookieSetOptions</a>) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -50,3 +60,10 @@ __<a name="type-cookies">`Cookies`</a>__: The interface for Cookies: signed and 
   </td>
  </tr>
 </table>
+
+__<a name="type-cookiesetoptions">`CookieSetOptions`</a> extends <a href="Attributes#type-cookieattributes" title="Used to generate the outbound cookie header.">`CookieAttributes`</a>__: How the cookie will be set.
+
+
+|  Name  |       Type       |                                                                                                                                                                          Description                                                                                                                                                                           | Default |
+| ------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| signed | <em>boolean</em> | Indicating whether the cookie is to be signed. If this is true, another cookie of the same name with the .sig suffix appended will also be sent, with a 27-byte url-safe base64 SHA1 value representing the hash of cookie-name=cookie-value against the first Keygrip key. This signature key is used to detect tampering the next time a cookie is received. | `false` |

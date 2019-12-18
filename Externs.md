@@ -14,9 +14,13 @@ The externs are provided via the `types/externs` directory.
 var _goa = {}
 /**
  * The interface for Cookies: signed and unsigned cookies based on Keygrip.
+ * Creates a new cookies object to handle cookies.
+ * @param {!http.IncomingMessage} request The request object.
+ * @param {!http.ServerResponse} response The response object.
+ * @param {!_goa.CookiesOptions=} [options] Options for the constructor.
  * @interface
  */
-_goa.Cookies = function() {}
+_goa.Cookies = function(request, response, options) {}
 /**
  * The keys object constructed from passed keys (private, will be installed from options).
  * @type {(!_goa.Keygrip)|undefined}
@@ -41,7 +45,7 @@ _goa.Cookies.prototype.get = function(name, opts) {}
  * This sets the given cookie in the response and returns the current context to allow chaining. If the value is omitted, an outbound header with an expired date is used to delete the cookie.
  * @param {string} name The name of the cookie to set.
  * @param {?string=} [value] The value to set.
- * @param {!_goa.CookieAttributes=} [attributes] The attributes.
+ * @param {!_goa.CookieSetOptions=} [attributes] The attributes and `signed` option.
  */
 _goa.Cookies.prototype.set = function(name, value, attributes) {}
 ```
@@ -154,24 +158,33 @@ _goa.CookieAttributes.prototype.overwrite
 var _goa = {}
 /**
  * Signing and verifying data (such as cookies or URLs) through a rotating credential system.
+ * Creates a new Keygrip instance. Default algorithm is `sha1` and default encoding is `base64`.
+ * @param {!Array<string>} keys The keys to use for signing.
+ * @param {string=} [algorithm] The algorithm. Default `sha1`.
+ * @param {string=} [encoding] The encoding. Default `base64`.
  * @interface
  */
-_goa.Keygrip
+_goa.Keygrip = function(keys, algorithm, encoding) {}
 /**
  * This creates a SHA1 HMAC based on the _first_ key in the keylist, and outputs it as a 27-byte url-safe base64 digest (base64 without padding, replacing `+` with `-` and `/` with `_`).
- * @type {function(?): string}
+ * @param {*} data The value to sign.
+ * @return {string}
  */
-_goa.Keygrip.prototype.sign = function() {}
+_goa.Keygrip.prototype.sign = function(data) {}
 /**
  * This loops through all of the keys currently in the keylist until the digest of the current key matches the given digest, at which point the current index is returned. If no key is matched, -1 is returned. The idea is that if the index returned is greater than `0`, the data should be re-signed to prevent premature credential invalidation, and enable better performance for subsequent challenges.
- * @type {function(?, string): number}
+ * @param {*} data The value to verify.
+ * @param {string} digest The digest to verify against.
+ * @return {number}
  */
-_goa.Keygrip.prototype.index = function() {}
+_goa.Keygrip.prototype.index = function(data, digest) {}
 /**
  * This uses `index` to return true if the digest matches any existing keys, and false otherwise.
- * @type {function(?, string): boolean}
+ * @param {*} data The value to verify.
+ * @param {string} digest The digest to verify against.
+ * @return {boolean}
  */
-_goa.Keygrip.prototype.verify = function() {}
+_goa.Keygrip.prototype.verify = function(data, digest) {}
 ```
 </td></tr>
 <tr><td><em>Keygrip</em> is the class that implements _goa.Keygrip interface with the 3 methods declared in the API. It is then called by the
