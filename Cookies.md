@@ -38,7 +38,7 @@ __<a name="type-cookies">`Cookies`</a>__: The interface for Cookies: signed and 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>get</ins></td>
-  <td><em>(name: string, opts: { signed: boolean }) => (string | undefined)</em></td>
+  <td><em>(name: string, opts?: { signed: boolean }) => (string | undefined)</em></td>
  </tr>
  <tr></tr>
  <tr>

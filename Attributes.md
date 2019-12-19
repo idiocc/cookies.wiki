@@ -99,4 +99,4 @@ __<a name="type-cookieattributes">`CookieAttributes`</a>__: Used to generate the
  </tr>
 </table>
 
-The `set` method additionally allows to pass the `secure` attribute to indicate that the cookie should be signed, but it is not part part of the attributes.
+The `set` method additionally allows to pass the `secure` attribute to indicate that the cookie should be signed, but it is not part of the attributes.
